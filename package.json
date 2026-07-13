@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "tsx src/cli/dev.ts",
     "scan": "tsx src/cli/scan.ts",
+    "report": "tsx src/cli/report.ts",
     "test": "vitest run",
     "lint": "eslint .",
     "build": "tsc --noEmit",
