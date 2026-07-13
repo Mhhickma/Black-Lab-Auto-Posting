@@ -1,0 +1,14 @@
+Key,Value
+Automation Enabled,TRUE
+Amazon Associate Tag,example-20
+Facebook Page ID,123456789
+Maximum Posts Per Day,3
+Minimum Minutes Between Posts,60
+Default Repost Cooldown Days,45
+Default Deal Expiration Hours,24
+AI Provider,template
+AI Model,
+Post Tone,helpful
+Creator Connections Required By Default,TRUE
+Minimum Commission By Default,10
+Dry Run,TRUE

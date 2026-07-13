@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SearchRuleSnapshot {
+  id        Int      @id @default(autoincrement())
+  rowNumber Int
+  ruleValues String
+  createdAt DateTime @default(now())
+}
+
+model Product {
+  id           Int      @id @default(autoincrement())
+  asin         String   @unique
+  title        String
+  brand        String?
+  category     String?
+  imageUrl     String?
+  amazonUrl    String
+  affiliateUrl String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  deals        Deal[]
+}
+
+model Deal {
+  id                  Int      @id @default(autoincrement())
+  asin                String
+  searchTerm          String
+  currentPrice        Float?
+  averagePrice        Float?
+  discountPercent     Float?
+  rating              Float?
+  reviewCount         Int?
+  salesRank           Int?
+  creatorCampaign     String?
+  commissionPercent   Float?
+  discoveredAt        DateTime
+  expiresAt           DateTime?
+  qualificationStatus String
+  blockingReasons     String
+  rawKeepaData        String?
+  product             Product? @relation(fields: [asin], references: [asin])
+
+  @@index([asin])
+  @@index([searchTerm])
+}
+
+model Deeplink {
+  id           Int       @id @default(autoincrement())
+  asin         String
+  affiliateUrl String
+  deeplinkUrl  String    @unique
+  provider     String
+  validatedAt  DateTime?
+
+  @@index([asin])
+  @@index([deeplinkUrl])
+}
+
+model GeneratedContent {
+  id           Int      @id @default(autoincrement())
+  asin         String
+  mainPost     String
+  firstComment String
+  provider     String
+  model        String?
+  createdAt    DateTime @default(now())
+
+  @@index([asin])
+}
+
+model FacebookPost {
+  id                Int       @id @default(autoincrement())
+  asin              String
+  pageId            String
+  facebookPostId    String?
+  facebookCommentId String?
+  mainPost          String
+  firstComment      String
+  postedPrice       Float?
+  postedAt          DateTime?
+  status            String
+  errorMessage      String?
+  retryCount        Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([asin])
+  @@index([postedAt])
+  @@index([status])
+}
+
+model AutomationRun {
+  id             Int       @id @default(autoincrement())
+  startedAt      DateTime  @default(now())
+  completedAt    DateTime?
+  rulesProcessed Int       @default(0)
+  dealsFound     Int       @default(0)
+  dealsQualified Int       @default(0)
+  postsPublished Int       @default(0)
+  postsBlocked   Int       @default(0)
+  errors         String?
+  status         String
+}
